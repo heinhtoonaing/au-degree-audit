@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EA580C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/app-icon.svg">
+<title>AU Degree Audit — B.Sc. Computer Science planner</title>
+<meta name="description" content="Track your Assumption University B.Sc. Computer Science degree: audit requirements, compute your GPA, and plan every semester. Built for the 2019 BSCS curriculum (IDS & SED concentrations).">
+<meta property="og:title" content="AU Degree Audit">
+<meta property="og:description" content="Degree checklist, GPA calculator and semester planner for Assumption University B.Sc. Computer Science students.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA580C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3EAU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<noscript><div style="padding:20px;text-align:center">AU Degree Audit needs JavaScript — please enable it to use the tool.</div></noscript>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">AU</div>
+      <div>
+        <h1 class="brand-name">Degree Audit</h1>
+        <p class="brand-sub">Assumption University · B.Sc. Computer Science</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="saveState" class="save">saved locally</span>
+      <button id="installApp" class="btn btn-ghost btn-sm" type="button" hidden>Install app</button>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/heinhtoonaing" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button class="tab is-on" data-view="overview" type="button">Overview</button>
+    <button class="tab" data-view="graduation" type="button">Graduation</button>
+    <button class="tab" data-view="checklist" type="button">Checklist</button>
+    <button class="tab" data-view="planner" type="button">Planner</button>
+    <button class="tab" data-view="tools" type="button">GPA tools</button>
+    <button class="tab" data-view="data" type="button">Data</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="view-overview" class="view"><div class="viewhead"><h2>Overview</h2></div><div id="ovBody"></div></section>
+  <section id="view-graduation" class="view hidden"><div class="viewhead"><h2>Graduation</h2><p class="lede">Whether you've met every course &amp; credit requirement of the checklist — and exactly what's still missing.</p></div><div id="grBody"></div></section>
+  <section id="view-checklist" class="view hidden"><div class="viewhead"><h2>Checklist</h2><p class="lede">Mark each course as you complete it. Anything missing from the template can be added to its group.</p></div><div id="clBody"></div></section>
+  <section id="view-planner" class="view hidden"><div class="viewhead"><h2>Semester planner</h2><p class="lede">Type a term (e.g. <code>1/2026</code>) on any course to plan it, then check the credit load per term.</p></div><div id="plBody"></div></section>
+  <section id="view-tools" class="view hidden"><div class="viewhead"><h2>GPA tools</h2></div><div id="twBody"></div></section>
+  <section id="view-data" class="view hidden"><div class="viewhead"><h2>Your data</h2><p class="lede">Everything is stored in this browser only — nothing is uploaded. Export a backup before switching devices or clearing site data.</p></div><div id="daBody"></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>AU Degree Audit</strong> — built by Hein Htoo Naing, B.Sc. Computer Science (Informatics &amp; Data Science), Assumption University.</p>
+  <p>Curriculum template generated from the official BSCS 2019 graduation checklist (v1.2, Sep 2025). Verify requirements with your advisor — they can change by intake year. Your data never leaves this browser.</p>
+</div></footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
+
+

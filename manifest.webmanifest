@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "AU Degree Audit",
+  "short_name": "Degree Audit",
+  "description": "Track your Assumption University B.Sc. Computer Science degree, GPA, and semester plan.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#EA580C",
+  "icons": [
+    { "src": "icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
