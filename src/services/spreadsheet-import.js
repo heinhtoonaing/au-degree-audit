@@ -1,5 +1,5 @@
 import * as XLSX from "xlsx";
-import { mergeCsv } from "./csv-import.js";
+import { mergeCsv } from "./csv-import.js?v=1.3.4";
 
 const csvCell = value => '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
 

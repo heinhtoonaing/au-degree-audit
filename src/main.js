@@ -4,8 +4,8 @@
  */
 import { load, save, blank, normalize, LSKEY } from "./services/storage.js";
 import { exportBackup, sanitizeBackup } from "./services/backup.js";
-import { CSV_TEMPLATE, mergeCsv } from "./services/csv-import.js";
-import { mergeWorkbook } from "./services/spreadsheet-import.js";
+import { CSV_TEMPLATE, mergeCsv } from "./services/csv-import.js?v=1.3.4";
+import { mergeWorkbook } from "./services/spreadsheet-import.js?v=1.3.4";
 import { DEMO } from "./services/demo-data.js";
 import { TEMPLATES } from "./data/curriculum.js";
 import { summarize } from "./engine/audit.js";
@@ -16,10 +16,10 @@ import { renderGraduation } from "./components/graduation.js";
 import { renderChecklist } from "./components/checklist.js";
 import { renderPlanner } from "./components/planner.js";
 import { renderTools, updateToolsOutputs } from "./components/tools.js";
-import { renderData } from "./components/datatab.js";
+import { renderData } from "./components/datatab.js?v=1.3.4";
 import { toast, flashSave } from "./components/ui.js";
 
-const APP_VERSION = "1.3.3";
+const APP_VERSION = "1.3.4";
 
 let S = load() || blank();
 let currentView = "overview";

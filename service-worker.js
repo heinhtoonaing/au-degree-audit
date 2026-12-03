@@ -1,17 +1,17 @@
-const CACHE_NAME = "au-degree-audit-shell-v5";
+const CACHE_NAME = "au-degree-audit-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/app-icon.svg",
   "./icons/app-icon-maskable.svg",
-  "./styles/main.css",
+  "./styles/main.css?v=1.3.4",
   "./styles/components.css",
-  "./src/main.js",
+  "./src/main.js?v=1.3.4",
   "./src/services/storage.js",
   "./src/services/backup.js",
-  "./src/services/csv-import.js",
-  "./src/services/spreadsheet-import.js",
+  "./src/services/csv-import.js?v=1.3.4",
+  "./src/services/spreadsheet-import.js?v=1.3.4",
   "./vendor/xlsx.mjs",
   "./src/services/demo-data.js",
   "./src/data/curriculum.js",
@@ -27,7 +27,7 @@ const APP_SHELL = [
   "./src/components/checklist.js",
   "./src/components/planner.js",
   "./src/components/tools.js",
-  "./src/components/datatab.js"
+  "./src/components/datatab.js?v=1.3.4"
 ];
 
 self.addEventListener("install", event => {

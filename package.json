@@ -1,6 +1,6 @@
 {
   "name": "au-degree-audit",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "Degree checklist, GPA calculator and semester planner for B.Sc. Computer Science students at Assumption University (2019 curriculum, IDS & SED concentrations).",
   "type": "module",
   "private": true,
