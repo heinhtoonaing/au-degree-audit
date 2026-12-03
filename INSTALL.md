@@ -13,7 +13,7 @@ The single-file build has everything (CSS, JavaScript, data) inlined.
 2. Double-click **`dist/au-degree-audit-standalone.html`** — it opens in your browser and works fully offline.
 
 - Your data is saved in that browser's `localStorage` — nothing is uploaded anywhere.
-- To move data between computers or browsers: **Data tab → Export JSON**, then import the backup on the other side. You can also import a CSV transcript with **Course Code** and **Grade** columns; download the CSV template from the Data tab for the supported format.
+- To move data between computers or browsers: **Data tab → Export JSON**, then import the backup on the other side. You can also import CSV, `.xlsx`, or `.xls` transcripts with **Course Code** and **Grade** columns; Excel files use the first worksheet with matching headers. Download the CSV template from the Data tab for the supported format.
 
 > Use this option if you only want to *use* the app or show it to someone.
 
@@ -98,7 +98,7 @@ styles/                     CSS
 README.md                   full documentation: features, grading rules, deploy
 ```
 
-— AU Degree Audit v1.3.1 · built by Hein Htoo Naing · data never leaves your browser.
+— AU Degree Audit v1.3.2 · built by Hein Htoo Naing · data never leaves your browser.
 
 
 

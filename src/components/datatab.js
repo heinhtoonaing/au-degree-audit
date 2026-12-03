@@ -14,9 +14,9 @@ export function renderData(S) {
       '<div class="f" style="margin-top:14px"><label for="daImportText">…or paste JSON here</label>' +
       '<textarea id="daImportText" rows="4" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:12.5px;background:var(--field)" placeholder="{ &quot;app&quot;: &quot;au-degree-audit&quot;, ... }"></textarea></div>' +
       '<div class="frow" style="margin-top:10px"><button class="btn btn-ghost" id="daImportBtn" type="button">Import pasted JSON</button></div></div>' +
-    '<div class="card"><div class="card-head"><h3 class="card-title">Import courses from CSV</h3></div>' +
-      '<p class="hint" style="margin:0 0 12px">Use a CSV with Course Code and Grade columns. Course Name, Term, Group, and Credits are optional. Imports merge into this audit; matching courses update, and other data stays. Add Group for unlisted electives (for example, free, otherelec, or concelec).</p>' +
-      '<div class="frow"><label class="btn" style="cursor:pointer">Choose CSV file<input id="daImportCsv" type="file" accept=".csv,text/csv" style="display:none"></label>' +
+    '<div class="card"><div class="card-head"><h3 class="card-title">Import courses from CSV or Excel</h3></div>' +
+      '<p class="hint" style="margin:0 0 12px">Choose a .csv, .xlsx, or .xls workbook with Course Code and Grade columns. Course Name, Term, Group, and Credits are optional. Excel imports use the first worksheet with matching headers. Imports merge into this audit; matching courses update, and other data stays. Add Group for unlisted electives (for example, free, otherelec, or concelec).</p>' +
+      '<div class="frow"><label class="btn" style="cursor:pointer">Choose CSV or Excel file<input id="daImportCsv" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none"></label>' +
       '<button class="btn btn-ghost" id="daCsvTemplate" type="button">Download CSV template</button></div>' +
       '<p class="hint" style="margin:10px 0 0">If a course code appears more than once, the latest non-empty grade and term are used.</p></div>' +
     '<div class="card"><div class="card-head"><h3 class="card-title">Start over</h3></div>' +

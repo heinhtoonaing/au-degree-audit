@@ -61,8 +61,13 @@ export function mergeCsv(text, current) {
   if (!source) return { ok: false, reason: "CSV file is empty" };
   const rows = parseTable(source, selectDelimiter(source));
   if (rows.length < 2) return { ok: false, reason: "CSV needs a header row and at least one course row" };
+  const headerRow = rows.slice(0, 10).findIndex(row =>
+    columnIndex(row, COURSE_HEADERS) >= 0 &&
+    (columnIndex(row, GRADE_HEADERS) >= 0 || columnIndex(row, TERM_HEADERS) >= 0)
+  );
+  if (headerRow < 0) return { ok: false, reason: "Could not find a Course Code and Grade/Term header in the first 10 rows" };
 
-  const header = rows[0];
+  const header = rows[headerRow];
   const codeCol = columnIndex(header, COURSE_HEADERS);
   const gradeCol = columnIndex(header, GRADE_HEADERS);
   const termCol = columnIndex(header, TERM_HEADERS);
@@ -77,7 +82,7 @@ export function mergeCsv(text, current) {
   // non-empty grade/term for that code represents the latest attempt.
   const records = new Map();
   let skipped = 0, duplicates = 0;
-  for (let i = 1; i < rows.length; i++) {
+  for (let i = headerRow + 1; i < rows.length; i++) {
     const row = rows[i];
     const code = cleanCode(valueAt(row, codeCol));
     if (!code) continue;

@@ -5,6 +5,7 @@
 import { load, save, blank, normalize, LSKEY } from "./services/storage.js";
 import { exportBackup, sanitizeBackup } from "./services/backup.js";
 import { CSV_TEMPLATE, mergeCsv } from "./services/csv-import.js";
+import { mergeWorkbook } from "./services/spreadsheet-import.js";
 import { DEMO } from "./services/demo-data.js";
 import { TEMPLATES } from "./data/curriculum.js";
 import { summarize } from "./engine/audit.js";
@@ -18,7 +19,7 @@ import { renderTools, updateToolsOutputs } from "./components/tools.js";
 import { renderData } from "./components/datatab.js";
 import { toast, flashSave } from "./components/ui.js";
 
-const APP_VERSION = "1.3.1";
+const APP_VERSION = "1.3.2";
 
 let S = load() || blank();
 let currentView = "overview";
@@ -82,8 +83,12 @@ function downloadCsvTemplate() {
 
 async function importCsvFile(file) {
   let result;
-  try { result = mergeCsv(await file.text(), S); }
-  catch { toast("Could not read that CSV file"); return; }
+  try {
+    const extension = file.name.toLowerCase().split(".").pop();
+    if (extension === "csv") result = mergeCsv(await file.text(), S);
+    else if (extension === "xlsx" || extension === "xls") result = mergeWorkbook(await file.arrayBuffer(), S);
+    else { toast("Choose a .csv, .xlsx, or .xls file"); return; }
+  } catch { toast("Could not read that file"); return; }
   if (!result.ok) { toast("CSV import rejected: " + result.reason); return; }
   const detail = result.skipped ? "\n" + result.skipped + " row(s) will be skipped." : "";
   const duplicate = result.duplicates ? "\n" + result.duplicates + " duplicate course row(s) will use the latest non-empty grade/term." : "";

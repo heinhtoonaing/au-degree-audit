@@ -1,4 +1,4 @@
-const CACHE_NAME = "au-degree-audit-shell-v3";
+const CACHE_NAME = "au-degree-audit-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const APP_SHELL = [
   "./src/services/storage.js",
   "./src/services/backup.js",
   "./src/services/csv-import.js",
+  "./src/services/spreadsheet-import.js",
+  "./vendor/xlsx.mjs",
   "./src/services/demo-data.js",
   "./src/data/curriculum.js",
   "./src/data/grade-scale.js",

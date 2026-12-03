@@ -13,7 +13,7 @@ Vanilla JavaScript ES modules — no framework or backend required. The hosted a
 - **Checklist** — the full official template: General Education (9 fixed + choose-2 pool), Basic Courses, Major Required, concentration electives (Group 1A/1B), Other Major Electives and Free Electives as fillable slots. Grade + term are editable per course; extra courses can be added to any group. Switch templates without losing grades.
 - **Planner** — a suggested next term built from the graduation gaps (retakes first, then outstanding courses, pool credits, slot fills — capped at your credit-load line) with a one-click "Plan these" button; a term-by-term graduation forecast showing when the checklist completes if every planned course is passed; credit load per term with a configurable overload warning.
 - **GPA tools** — "what average do I need on my remaining credits to graduate at X GPA" and "if next term goes well" projections, plus the exact grade scale and rules used.
-- **Data tab** — validated JSON backup export/restore, CSV course import with a downloadable template, a fictional demo student, reset. Data lives in `localStorage`; nothing is uploaded anywhere.
+- **Data tab** — validated JSON backup export/restore, CSV and Excel (`.xlsx` / `.xls`) course import with a downloadable CSV template, a fictional demo student, reset. Workbook parsing runs locally; nothing is uploaded anywhere.
 
 ## Architecture
 
@@ -25,6 +25,7 @@ au-degree-audit/
 ├── manifest.webmanifest       installable app metadata
 ├── service-worker.js          offline app-shell cache for hosted builds
 ├── icons/                     app and maskable icons
+├── vendor/                    vendored SheetJS browser module + license
 ├── styles/
 │   ├── main.css                base, header, buttons, print
 │   └── components.css          view components
@@ -44,6 +45,7 @@ au-degree-audit/
 │       ├── storage.js          schema versioning + normalization (security boundary)
 │       ├── backup.js           versioned export + validating import
 │       ├── csv-import.js       transcript CSV parsing + local course matching
+│       ├── spreadsheet-import.js Excel workbook parsing + CSV merge adapter
 │       └── demo-data.js        fictional demo student
 ├── tests/                      vitest suites (gpa / audit / backup / ui / eligibility / suggest)
 ├── scripts/
