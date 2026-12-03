@@ -1,6 +1,6 @@
 # AU Degree Audit — Portfolio Case Study
 
-**Status:** v1.3.0 release candidate. Source and local builds are ready; public hosting and advisor review are pending.
+**Status:** v1.3.1 live portfolio release. Public hosting is live; advisor curriculum review remains pending.
 
 ## The problem
 
@@ -12,7 +12,8 @@ AU Degree Audit turns a selected 2019 BSCS concentration into a personal progres
 
 ## Product decisions
 
-- **Local-first records:** course data is stored in browser `localStorage`; no student record is sent to a server. JSON backups support manual device transfer.
+- **Local-first records:** course data is stored in browser `localStorage`; no student record is sent to a server. Validated JSON backups support device transfer, and CSV transcript import merges recognized course records locally.
+- **Practical data entry:** students can download a CSV template, import course codes, grades, and terms, and add a requirement group for electives outside the built-in catalog.
 - **No account required:** the app is a static site and can be installed as a PWA. The service worker caches the app shell for offline reopening after an initial online visit.
 - **Testable calculations:** GPA, eligibility, planner, and suggestion logic are pure modules; renderers display state, and the entry point owns mutations.
 - **Explicit scope:** this version supports IDS and SED for the author's 2019 checklist, not every AU cohort. It does not model prerequisites, repeated attempts, university clearance, or institutional approval.

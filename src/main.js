@@ -4,6 +4,7 @@
  */
 import { load, save, blank, normalize, LSKEY } from "./services/storage.js";
 import { exportBackup, sanitizeBackup } from "./services/backup.js";
+import { CSV_TEMPLATE, mergeCsv } from "./services/csv-import.js";
 import { DEMO } from "./services/demo-data.js";
 import { TEMPLATES } from "./data/curriculum.js";
 import { summarize } from "./engine/audit.js";
@@ -17,7 +18,7 @@ import { renderTools, updateToolsOutputs } from "./components/tools.js";
 import { renderData } from "./components/datatab.js";
 import { toast, flashSave } from "./components/ui.js";
 
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.3.1";
 
 let S = load() || blank();
 let currentView = "overview";
@@ -69,6 +70,29 @@ function doExport() {
   toast("Backup downloaded");
 }
 
+function downloadCsvTemplate() {
+  const blob = new Blob([CSV_TEMPLATE], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "au-degree-audit-template.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+async function importCsvFile(file) {
+  let result;
+  try { result = mergeCsv(await file.text(), S); }
+  catch { toast("Could not read that CSV file"); return; }
+  if (!result.ok) { toast("CSV import rejected: " + result.reason); return; }
+  const detail = result.skipped ? "\n" + result.skipped + " row(s) will be skipped." : "";
+  const duplicate = result.duplicates ? "\n" + result.duplicates + " duplicate course row(s) will use the latest non-empty grade/term." : "";
+  if (!confirm("Import " + result.imported + " course row(s) from " + file.name + "? Matching grades and terms will update; other audit data will be kept." + detail + duplicate)) return;
+  S = result.state;
+  commit();
+  toast("CSV imported: " + result.imported + " course(s)" + (result.skipped ? ", " + result.skipped + " skipped" : ""));
+}
+
 function applyImportedText(text) {
   let parsed;
   try { parsed = JSON.parse(text); } catch (e) { toast("Could not parse that JSON"); return false; }
@@ -115,6 +139,10 @@ document.addEventListener("change", e => {
     const r = new FileReader();
     r.onload = () => applyImportedText(r.result);
     r.readAsText(t.files[0]);
+  } else if (t.id === "daImportCsv" && t.files && t.files[0]) {
+    const file = t.files[0];
+    t.value = "";
+    importCsvFile(file);
   }
 });
 
@@ -144,6 +172,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (e.target.id === "daExport") doExport();
+  else if (e.target.id === "daCsvTemplate") downloadCsvTemplate();
   else if (e.target.id === "daImportBtn") applyImportedText(document.getElementById("daImportText").value);
   else if (e.target.id === "daDemo") loadDemo();
   else if (e.target.id === "daReset") resetAll();

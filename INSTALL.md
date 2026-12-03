@@ -13,7 +13,7 @@ The single-file build has everything (CSS, JavaScript, data) inlined.
 2. Double-click **`dist/au-degree-audit-standalone.html`** — it opens in your browser and works fully offline.
 
 - Your data is saved in that browser's `localStorage` — nothing is uploaded anywhere.
-- To move data between computers or browsers: **Data tab → Export backup**, then import on the other side.
+- To move data between computers or browsers: **Data tab → Export JSON**, then import the backup on the other side. You can also import a CSV transcript with **Course Code** and **Grade** columns; download the CSV template from the Data tab for the supported format.
 
 > Use this option if you only want to *use* the app or show it to someone.
 
@@ -84,7 +84,7 @@ Pages. Don't commit `node_modules/` (gitignored already).
 | Raw unstyled HTML, all sections stacked | You opened `index.html` from disk. Serve it (Option B) or open `dist/au-degree-audit-standalone.html` (Option A). |
 | Port already in use | Use another number: `python3 -m http.server 5000` → http://localhost:5000 |
 | `npm test` fails after your edits | Run `npm install` first; the engines are pure functions — check the failing test's expected numbers. |
-| Data disappeared | Data lives per-browser in localStorage. Restore from a JSON backup via **Data tab → Import**. Clearing site data wipes it — export backups regularly. |
+| Data disappeared | Data lives per-browser in localStorage. Restore from a JSON backup via **Data → Import file** or merge grades from a CSV with **Data → Choose CSV file**. Clearing site data wipes it — export backups regularly. |
 | "Replace your current data with the demo student?" | That's the demo loader (Data tab) — it's fictional sample data; Cancel keeps yours. |
 
 ## What's inside
@@ -98,7 +98,7 @@ styles/                     CSS
 README.md                   full documentation: features, grading rules, deploy
 ```
 
-— AU Degree Audit v1.3.0 · built by Hein Htoo Naing · data never leaves your browser.
+— AU Degree Audit v1.3.1 · built by Hein Htoo Naing · data never leaves your browser.
 
 
 
