@@ -43,7 +43,7 @@ const groupKey = value => {
   return "";
 };
 
-const COURSE_HEADERS = ["coursecode", "courseid", "subjectcode", "code", "coursenumber", "subjectnumber"];
+const COURSE_HEADERS = ["coursecode", "courseid", "subjectcode", "code", "courseno", "coursenumber", "subjectnumber"];
 const GRADE_HEADERS = ["grade", "finalgrade", "lettergrade", "result"];
 const TERM_HEADERS = ["term", "semester", "semesterterm", "academicterm", "semesteryear"];
 const NAME_HEADERS = ["coursename", "subjectname", "title", "name"];

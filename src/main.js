@@ -19,7 +19,7 @@ import { renderTools, updateToolsOutputs } from "./components/tools.js";
 import { renderData } from "./components/datatab.js";
 import { toast, flashSave } from "./components/ui.js";
 
-const APP_VERSION = "1.3.2";
+const APP_VERSION = "1.3.3";
 
 let S = load() || blank();
 let currentView = "overview";
@@ -89,13 +89,13 @@ async function importCsvFile(file) {
     else if (extension === "xlsx" || extension === "xls") result = mergeWorkbook(await file.arrayBuffer(), S);
     else { toast("Choose a .csv, .xlsx, or .xls file"); return; }
   } catch { toast("Could not read that file"); return; }
-  if (!result.ok) { toast("CSV import rejected: " + result.reason); return; }
+  if (!result.ok) { toast("Course import rejected: " + result.reason); return; }
   const detail = result.skipped ? "\n" + result.skipped + " row(s) will be skipped." : "";
   const duplicate = result.duplicates ? "\n" + result.duplicates + " duplicate course row(s) will use the latest non-empty grade/term." : "";
   if (!confirm("Import " + result.imported + " course row(s) from " + file.name + "? Matching grades and terms will update; other audit data will be kept." + detail + duplicate)) return;
   S = result.state;
   commit();
-  toast("CSV imported: " + result.imported + " course(s)" + (result.skipped ? ", " + result.skipped + " skipped" : ""));
+  toast("Courses imported: " + result.imported + (result.skipped ? ", " + result.skipped + " skipped" : ""));
 }
 
 function applyImportedText(text) {

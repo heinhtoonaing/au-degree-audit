@@ -1,4 +1,4 @@
-const CACHE_NAME = "au-degree-audit-shell-v4";
+const CACHE_NAME = "au-degree-audit-shell-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
